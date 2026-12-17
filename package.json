@@ -7,6 +7,7 @@
     "docs:build": "vitepress build docs",
     "pages:build": "node scripts/pages.mjs build",
     "pages:preview": "node scripts/pages.mjs preview",
+    "pages:publish": "node scripts/pages.mjs publish",
     "docs:preview": "python -m http.server 4173 --bind 127.0.0.1 --directory docs/.vitepress/dist"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 # Paper Notes
 
-[在线阅读](https://ayakokoro.github.io/paper_notes/) · [8DNA 中文精读](https://ayakokoro.github.io/paper_notes/papers/siggraph/2026/8dna.html) · [部署记录](https://github.com/Ayakokoro/paper_notes/actions/workflows/pages.yml)
+[在线阅读](https://ayakokoro.github.io/paper_notes/) · [8DNA 中文精读](https://ayakokoro.github.io/paper_notes/papers/siggraph/2026/8dna.html) · [部署记录](https://github.com/Ayakokoro/paper_notes/actions)
 
 收录 SIGGRAPH、SIGGRAPH Asia 和 EGSR 论文。中文精读由 Codex 辅助整理，公式、实验数据和结论请以原论文为准。插图出处、作者与许可见各篇笔记。收藏与显示偏好存放在当前浏览器里。
 
@@ -98,21 +98,20 @@ publish: true
 public_figures: [/figures/8dna/fig07.png]
 ```
 
-在项目目录导出本次要发布的内容，预览地址为 [本机公开版](http://127.0.0.1:4174/paper_notes/)。
+日常更新只需在项目目录运行 `pnpm.cmd pages:publish`。它会导出公开副本、构建静态网页，将 `published/` 提交到 `main` 并把网页推送到 `gh-pages`。GitHub Pages 使用该分支根目录和 `.nojekyll` 发布。仅推送 `main` 不会更新网站。发布不会调用 Codex 或运行爬虫。
+
+如需提前检查，运行以下命令。第一条会刷新本地副本和构建目录，不提交、不推送。预览地址为 [本机公开版](http://127.0.0.1:4174/paper_notes/)。
 
 ```powershell
-./.venv/Scripts/python.exe -X utf8 scripts/export_pages.py
-pnpm.cmd pages:build
+pnpm.cmd pages:publish --dry-run
+git status --short -- published
 pnpm.cmd pages:preview
 ```
 
-确认页面后按 Ctrl+C 结束预览，检查暂存区再提交。不要强制添加被忽略的源笔记和 PDF。
+确认页面后按 Ctrl+C 结束预览，再发布。站点代码若有变更，先单独检查并提交到 `main`，保持本地与远程同步。不要强制添加被忽略的源笔记和 PDF。
 
 ```powershell
-git add -- published
-git diff --cached --stat
-git commit -m "Update public paper notes" -- published
-git push
+pnpm.cmd pages:publish
 ```
 
-推送至 `main` 后，GitHub Actions 自动构建并发布 `docs/.vitepress/pages-dist/`。仅运行 Node 构建，不运行爬虫或 Codex。公开预览运行时可在另一终端设置 `$env:PUBLIC_SITE='true'` 后运行 `node tests/browser.mjs`，覆盖子目录下的导航、搜索、插图和原文链接。
+只想查看 GitHub 上的公开副本时，安装 Node 依赖后运行 `pnpm.cmd pages:build` 和 `pnpm.cmd pages:preview` 即可。预览时可在另一终端设置 `$env:PUBLIC_SITE='true'` 后运行 `node tests/browser.mjs`，覆盖子目录下的导航、搜索、插图和原文链接。
