@@ -1,0 +1,28 @@
+.venv/
+.cache/
+.pnpm-store/
+.env
+.env.*
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/pages-dist/
+docs/.vitepress/pages-cache/
+# Local working copy. Only the filtered snapshot in published/ belongs in Git.
+/docs/papers/
+/docs/public/figures/
+*.pdf
+.vscode/
+.idea/
+docs/.vitepress/pages-dist/
+docs/.vitepress/pages-cache/
+# Local working copy. Only the filtered snapshot in published/ belongs in Git.
+/docs/papers/
+/docs/public/figures/
+*.pdf
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+pdfs/
+*.log

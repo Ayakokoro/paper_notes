@@ -1,0 +1,20 @@
+{
+  "name": "graphics-paper-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs --host 127.0.0.1",
+    "docs:build": "vitepress build docs",
+    "pages:build": "node scripts/pages.mjs build",
+    "pages:preview": "node scripts/pages.mjs preview",
+    "docs:preview": "python -m http.server 4173 --bind 127.0.0.1 --directory docs/.vitepress/dist"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vue": "^3.5.0",
+    "lucide-vue-next": "^0.468.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^11.6.0",
+    "playwright-core": "^1.54.0"
+  }
+}

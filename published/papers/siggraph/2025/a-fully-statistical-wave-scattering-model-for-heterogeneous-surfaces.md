@@ -1,0 +1,21 @@
+---
+title: A Fully-statistical Wave Scattering Model for Heterogeneous Surfaces
+authors:
+- Zhengze Liu
+- Yuchi Huo
+- Yifan Peng
+- Rui Wang
+conference: SIGGRAPH
+year: 2025
+track: Journal
+session: Beautiful Materials
+category: Appearance
+tags: []
+paper: ''
+source: https://kesen.realtimerendering.com/sig2025.html
+doi: 10.1145/3730828
+metadata_source: https://api.crossref.org/works/10.1145/3730828
+status: pending
+---
+
+# A Fully-statistical Wave Scattering Model for Heterogeneous Surfaces
