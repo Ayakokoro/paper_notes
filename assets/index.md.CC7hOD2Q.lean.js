@@ -1,0 +1,1 @@
+import{_ as e,a as t,c as a}from"./chunks/framework.DLTdE5EA.js";const m=JSON.parse('{"title":"论文库","description":"","frontmatter":{"title":"论文库"},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),n={name:"index.md"};function r(o,s,c,i,d,p){return t(),a("div")}const f=e(n,[["render",r]]);export{m as __pageData,f as default};
