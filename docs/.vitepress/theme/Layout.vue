@@ -12,6 +12,8 @@ const { page, isDark } = useData()
 const router = useRouter()
 const home = withBase('/')
 const publicSite = import.meta.env.VITE_PUBLIC_SITE === 'true'
+const reportPath = 'reports/siggraph-asia-2026.md'
+const isReport = computed(() => page.value.relativePath === reportPath)
 const current = computed(() => data.find(p => p.url.replace(/\.html$/, '') === '/' + page.value.relativePath.replace(/\.md$/, '')))
 const mobileNav = ref(false), folded = ref(false)
 const help = ref<HTMLDialogElement>(), search = ref<HTMLInputElement>()
@@ -57,7 +59,7 @@ const title = computed(() => query.value ? '搜索结果' : [conference.value, c
 
 function backToList() {
   mobileNav.value = false
-  if (current.value || page.value.isNotFound) router.go(home)
+  if (current.value || isReport.value || page.value.isNotFound) router.go(home)
   else window.scrollTo(0, 0)
 }
 function reset(name = '全部论文') {
@@ -108,7 +110,7 @@ watch([query, category, conference, year, track, order, collection], () => {
   if (!current.value) window.scrollTo(0,0)
 })
 watch(query, async () => {
-  if (current.value) { await router.go(home); await nextTick(); search.value?.focus() }
+  if (current.value || isReport.value) { await router.go(home); await nextTick(); search.value?.focus() }
 })
 </script>
 
@@ -136,7 +138,7 @@ watch(query, async () => {
     <aside class="sidebar">
       <nav aria-label="论文导航">
         <button v-for="s in shelves" :key="s.name" @click="reset(s.name)" class="side-link"
-          :class="{selected: collection === s.name && !(collection === '全部论文' && (category || conference))}">
+          :class="{selected: !isReport && collection === s.name && !(collection === '全部论文' && (category || conference))}">
           <component :is="s.icon" />{{ s.name }}<span>{{ s.n }}</span>
         </button>
         <details open>
@@ -147,6 +149,10 @@ watch(query, async () => {
             <span>{{ matches.filter(p => p.conference === c && byCategory(p)).length }}</span>
           </button>
         </details>
+        <a v-if="publicSite" class="side-link report-link" :class="{selected: isReport}"
+           :href="withBase('/' + reportPath.replace(/\.md$/, '.html'))" @click="mobileNav = false">
+          <BookOpenText/>SIGGRAPH Asia 2026 导读
+        </a>
         <details open>
           <summary>研究方向<ChevronDown /></summary>
           <button class="side-link" v-for="c of categories" :key="c" :class="{selected: category === c}"
@@ -160,6 +166,10 @@ watch(query, async () => {
 
     <main>
       <div v-if="page.isNotFound" class="empty"><h1>未找到这篇笔记</h1><a :href="home">返回论文库</a></div>
+      <div v-else-if="isReport" class="reader report">
+        <div class="reader-nav"><button @click="reset()">← 返回论文库</button></div>
+        <article class="markdown"><Content /></article>
+      </div>
       <Reader v-else-if="current" :key="current.url" :paper="current" :papers="filtered"
         :saved="saved.has(current.url)" @save="toggleSave(current.url)" @back="backToList" @tag="byTag" />
       <Library v-else :papers="filtered" :title="title" :saved="saved" :active-filters="active"
@@ -176,7 +186,7 @@ watch(query, async () => {
         <h3>阅读和收藏</h3>
         <p>蓝色书本标记表示已有中文精读。其余条目提供论文或项目入口。收藏保存在当前浏览器和站点地址下。</p>
         <h3>收录范围</h3>
-        <p>论文主要来自 <a href="https://kesen.realtimerendering.com/" target="_blank" rel="noopener">Ke-Sen Huang 的公开索引</a>，部分年份尚未收全。研究方向按分会场和题名初分，精读笔记由 Codex 辅助整理，数据请以原文为准。</p>
+        <p>题录来自 <a href="https://kesen.realtimerendering.com/" target="_blank" rel="noopener">Ke-Sen Huang 的公开索引</a>、Crossref 和会议日程，部分年份尚未收全。研究方向按分会场和题名初分，导读与精读由 Codex 辅助整理，数据请以原文为准。</p>
         <p v-if="!publicSite">在项目 README 中查看增量同步和生成精读的方法。</p>
       </div>
     </dialog>

@@ -90,6 +90,7 @@ function turn(p: number) {
           </div>
           <h2><a :href="withBase(p.url)">{{ p.title }}</a></h2>
           <p class="authors">{{ p.authors.join(', ') || '作者待补充' }}</p>
+          <p v-if="p.summary_source && p.status !== 'completed'" class="brief">{{ p.summary }}</p>
         </div>
         <button class="save" :aria-pressed="saved.has(p.url)" :title="saved.has(p.url) ? '取消收藏' : '收藏论文'"
           @click="emit('save', p.url)"><Bookmark /></button>

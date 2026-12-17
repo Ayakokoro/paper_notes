@@ -145,8 +145,14 @@ onUnmounted(() => window.removeEventListener('scroll', update))
         <div v-if="!ready" class="pending">
           <a v-if="p.teaser" :href="p.project || p.paper" target="_blank" rel="noopener"><img :src="withBase(p.teaser)" alt="作者项目预览图"/></a>
           <p v-if="p.session">{{p.session}}</p>
-          <h2><BookOpenText/> {{ publicSite ? '暂未发布精读笔记' : '尚未生成精读笔记' }}</h2>
+          <template v-if="p.summary && p.summary_source">
+            <h2><BookOpenText/> 摘要导读</h2>
+            <p class="brief">{{ p.summary }}</p>
+            <p>根据<a :href="p.summary_source" target="_blank" rel="noopener noreferrer">论文摘要</a>整理，尚未核对全文。</p>
+          </template>
+          <h2 v-else><BookOpenText/> {{ publicSite ? '暂未发布精读笔记' : '尚未生成精读笔记' }}</h2>
           <template v-if="!publicSite">
+            <h2 v-if="p.summary && p.summary_source">生成全文精读</h2>
             <p>在项目目录中运行下方命令，使用 Codex 分析这篇论文。执行会使用登录账号的额度。</p>
             <p v-if="!localPDF && !p.paper && !p.project && !p.publication">目录中没有公开全文地址，请先将论文放在 <code>{{ page.relativePath.replace('papers/', 'pdfs/').replace(/\.md$/, '.pdf') }}</code>。</p>
             <div><code>{{command}}</code><button :title="copied ? '已复制' : '复制命令'" @click="copy">

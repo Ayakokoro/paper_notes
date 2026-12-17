@@ -41,6 +41,30 @@ class ExportTests(TestCase):
             self.assertIn(value, data)
         self.assertEqual(public_note(frontmatter.loads(data.decode())), (data, images))
 
+    def test_publish_brief_does_not_expose_body_or_future_full_analysis(self):
+        self.note["status"] = "pending"
+        self.note["summary_source"] = "https://doi.org/10.1145/example"
+        self.assertNotIn(b"Abstract", public_note(self.note)[0])
+        self.note["publish_summary"] = True
+        data, images = public_note(self.note)
+        brief = frontmatter.loads(data.decode())
+        self.assertEqual(brief["summary"], "Abstract")
+        self.assertEqual(brief["summary_source"], self.note["summary_source"])
+        self.assertEqual(brief.content, "# Paper")
+        self.assertFalse(images)
+        self.assertEqual(public_note(brief)[0], data)
+        self.note["status"] = "completed"
+        self.assertNotIn(b"Abstract", public_note(self.note)[0])
+        self.note["publish"] = False
+        self.assertIsNone(public_note(self.note))
+
+    def test_brief_without_remote_source_fails_closed(self):
+        self.note["status"] = "pending"
+        self.note["publish_summary"] = True
+        self.note["summary_source"] = "javascript:alert(1)"
+        with self.assertRaises(ValueError):
+            public_note(self.note)
+
     def test_reject_private_paths_and_unsafe_image_paths(self):
         self.note["publish"] = True
         self.note["public_figures"] = ["/figures/../local.png"]

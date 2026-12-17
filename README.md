@@ -1,6 +1,6 @@
 # Paper Notes
 
-[在线阅读](https://ayakokoro.github.io/paper_notes/) · [8DNA 中文精读](https://ayakokoro.github.io/paper_notes/papers/siggraph/2026/8dna.html) · [部署记录](https://github.com/Ayakokoro/paper_notes/actions)
+[在线阅读](https://ayakokoro.github.io/paper_notes/) · [SIGGRAPH Asia 2026 导读](https://ayakokoro.github.io/paper_notes/reports/siggraph-asia-2026.html) · [8DNA 中文精读](https://ayakokoro.github.io/paper_notes/papers/siggraph/2026/8dna.html) · [部署记录](https://github.com/Ayakokoro/paper_notes/actions)
 
 收录 SIGGRAPH、SIGGRAPH Asia 和 EGSR 论文。中文精读由 Codex 辅助整理，公式、实验数据和结论请以原论文为准。插图出处、作者与许可见各篇笔记。收藏与显示偏好存放在当前浏览器里。
 
@@ -87,9 +87,12 @@ pnpm.cmd docs:preview
 
 | 本地 Markdown 文件头 | 公开内容 |
 | --- | --- |
-| 未设置 `publish` | 仅论文目录信息，包括标题、作者、标签和链接 |
+| 未设置发布标记 | 仅论文目录信息，包括标题、作者、标签和链接 |
+| `publish_summary: true` 且尚未完成精读 | 目录、中文摘要导读和来源网址 `summary_source`。后续完成精读需要单独确认发布 |
 | `publish: true` 且 `status: completed` | 目录、摘要与精读正文，遇到“个人笔记”标题即截断 |
 | `publish: false` | 整条记录从下次导出移除，旧提交仍保留历史 |
+
+[SIGGRAPH Asia 2026 专题](published/reports/siggraph-asia-2026.md)是独立整理的公开快照。更新或撤回其中的文字时也要编辑专题文件。
 
 把私人内容集中放在文末的 `## 个人笔记` 下。仅在有权公开发布时，将封面或正文图的站内路径加入文件头的 `public_figures` 数组，并在正文注明来源、署名、许可和改动。未列入的论文配图只保留原文页链接和说明。不要在元数据或正文中放私密信息。
 

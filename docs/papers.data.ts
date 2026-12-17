@@ -23,6 +23,7 @@ export interface Paper {
   session?: string
   teaser?: string
   summary?: string
+  summary_source?: string
   position?: string
   priority?: number
   localPDF?: string

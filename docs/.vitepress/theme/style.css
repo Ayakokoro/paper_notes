@@ -171,6 +171,13 @@ dialog::backdrop,.backdrop{background:#13152d66;backdrop-filter:blur(3px)}
 .links a:first-child:hover{background:#453cb6}
 .markdown{color:var(--body);line-height:1.97;font-size:16px;overflow-wrap:anywhere;letter-spacing:.007em}
 .markdown .header-anchor,.markdown h1{display:none}
+.report .markdown h1{display:block;color:var(--ink)}
+.reader.report{max-width:880px}
+nav>.side-link.report-link{font-size:13px;gap:8px}
+.report .markdown h3{line-height:1.45;margin-top:30px}
+.report .markdown h3+p:has(a){font-size:14px;color:var(--soft);line-height:1.65}
+.report .markdown table:first-of-type :is(td,th){white-space:normal;min-width:9em;vertical-align:top}
+.report .markdown table:first-of-type td:last-child{min-width:18em}
 .markdown h2,.pending h2{color:var(--ink);display:flex;align-items:center;gap:11px;font-size:22px;line-height:1.45;margin:40px 0 14px;scroll-margin-top:96px;letter-spacing:-.02em}
 .markdown h2:before{content:'';width:4px;height:21px;border-radius:4px;background:var(--brand)}
 .markdown h2:first-of-type{margin-top:27px}
@@ -204,6 +211,10 @@ dialog::backdrop,.backdrop{background:#13152d66;backdrop-filter:blur(3px)}
 .pending img{display:block;max-width:100%;max-height:360px;margin:28px auto 10px;border-radius:8px}
 .pending h2{font-size:19px;margin:21px 0 10px}
 .pending p{margin:10px 0;font-size:14px}
+.pending .brief{font-size:16px}
+.pending a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.paper .brief{margin:9px 0 0;color:var(--body);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.grid .brief{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pending div{display:flex;background:var(--rail);border-radius:10px;margin-top:16px;align-items:center;padding:15px 20px;gap:14px}
 .pending code{overflow-wrap:anywhere;font-size:13px;white-space:pre-wrap}
 .pending button{margin-left:auto}

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
     "title", "authors", "institutions", "year", "conference", "track", "category",
     "session", "tags", "doi", "paper", "publication", "source", "project", "code",
-    "video", "priority", "metadata_source",
+    "video", "priority", "metadata_source", "award",
 }
 FIGURE = re.compile(r"/figures/[\w-]+(?:/[\w-]+)*/[\w-]+\.(?:jpe?g|png|webp)")
 PERSONAL = re.compile(r"(?m)^[ \t]*#{1,6}[ \t]*个人笔记")
@@ -47,15 +47,17 @@ def public_note(note):
         meta["publish"] = True
         if approved:
             meta["public_figures"] = sorted(approved)
-        # Preserve the opt-in on a fresh clone, without disclosing unused local paths.
-        meta["publish"] = True
-        if approved:
-            meta["public_figures"] = sorted(approved)
         if "/pdfs/" in body:
             raise ValueError("请将本地 PDF 链接改成原文网址后再发布")
     else:
         meta["status"] = "pending"
         body = "# " + meta["title"]
+        # Publishing a short brief must not opt a later full analysis into publication.
+        if note.get("publish_summary") is True and note.get("status") != "completed":
+            source = note.get("summary_source", "")
+            if not note.get("summary") or not re.fullmatch(r"https://[^\s<>]+", source):
+                raise ValueError("公开导读需包含 summary 和 HTTPS 格式的 summary_source")
+            meta.update(publish_summary=True, summary=note["summary"], summary_source=source)
 
     result = frontmatter.dumps(frontmatter.Post(body, **meta), sort_keys=False) + "\n"
     if re.search(r"(?i)file://|localhost[:/]|127\.0\.0\.1|[a-z]:\\(?:users|projects)\\|"
@@ -91,7 +93,8 @@ def export(root=ROOT):
     stale = []
     for path in dest.rglob("*"):
         key = path.relative_to(dest).as_posix()
-        if not path.is_file() or key in files:
+        # The report is a separately curated public snapshot, not a generated paper.
+        if not path.is_file() or key in files or key == "reports/siggraph-asia-2026.md":
             continue
         if (key.startswith("papers/") and key.endswith(".md")) or FIGURE.fullmatch(key.removeprefix("public")):
             stale.append(path)

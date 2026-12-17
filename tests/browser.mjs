@@ -4,6 +4,8 @@ import { chromium } from 'playwright-core'
 import { existsSync } from 'node:fs'
 
 const publicSite = process.env.PUBLIC_SITE === 'true'
+const asia26 = '/papers/siggraph-asia/2026/'
+const flow = '/a-unified-multi-scale-method-for-simulating-two-phase-immiscible-flows.html'
 const base = new URL(process.env.BASE || (publicSite ? 'http://127.0.0.1:4174/paper_notes/' : 'http://127.0.0.1:5173/'))
 if (!base.pathname.endsWith('/')) base.pathname += '/'
 const exe = process.env.BROWSER_PATH || [
@@ -45,7 +47,33 @@ try {
   await page.goto(base.href)
   await page.getByTitle('网格视图').click()
   await sel('.papers.grid').waitFor()
-  if (publicSite) await checkPublicPage()
+  if (publicSite) {
+    await checkPublicPage()
+    await sel('a.report-link').first().click()
+    await sel('.report .markdown table').first().waitFor()
+    assert.equal(page.url(), new URL('reports/siggraph-asia-2026.html',base).href)
+    await checkPublicPage()
+    const links = await sel('.report .markdown a[href]').evaluateAll(nodes => nodes.map(a => a.href))
+    const papers = links.filter(href => href.startsWith(new URL(asia26.slice(1),base).href))
+    assert.equal(new Set(papers.map(href => new URL(href).pathname)).size,322)
+    await narrow()
+    await sel('.report .markdown a[href*="/dirichlet-splatting-"]').first().click()
+    await sel('.reader article > h1').waitFor()
+    assert.match(await sel('.reader article > h1').innerText(),/Dirichlet Splatting/)
+    await page.getByText('返回列表').click()
+    await sel('.papers').waitFor()
+    await search.fill('SODF-Hair')
+    await sel('.paper h2 a').first().click()
+    await sel('.pending .brief').waitFor()
+    assert.match(await sel('.pending .brief').innerText(),/发丝/)
+    assert.match(await sel('.pending a').filter({hasText:'论文摘要'}).getAttribute('href'),/^https:\/\//)
+    await checkPublicPage()
+    await page.getByText('返回列表').click()
+    await sel('.papers').waitFor()
+    await search.fill('球面分布 发丝')
+    await sel('.paper h2').filter({hasText:'Orientation Distribution'}).first().waitFor()
+    await side('全部论文')
+  }
   await page.getByTitle('列表视图').click()
   await sel('.papers.list').waitFor()
   await narrow()
@@ -59,6 +87,8 @@ try {
       assert.ok(ready.some(url => url.includes(slug)), 'missing public note: '+slug)
     }
     assert.ok(ready.every(url => url.startsWith(new URL('papers/',base).href)))
+    assert.equal(ready.filter(url => url.includes(asia26)).length,8)
+    assert.ok(ready.some(url => url.endsWith(flow)))
   }
   await side('全部论文')
   await side('EGSR')
@@ -142,6 +172,13 @@ try {
       for (const n of [3,6]) {
         assert.ok(await sel(`.markdown a[href="${pdf}#page=${n}"]`).count() > 0, 'missing VideoMat page '+n)
       }
+    } else if (publicSite && url.endsWith(flow)) {
+      assert.equal(await sel('.markdown img').count(),0)
+      for (const n of [8,15]) {
+        assert.ok(await sel(`.markdown a[href="${pdf}#page=${n}"]`).count() > 0, 'missing two-phase flow page '+n)
+      }
+    } else if (publicSite && url.includes(asia26)) {
+      assert.equal(await figures.count(),2, 'expected two figures at '+url)
     } else if (/8dna|videomat|gabor-fields|homogenization-of-sand|mixwell/.test(url)) {
       assert.ok(await figures.count() >= 2, 'missing figures at '+url)
     }
