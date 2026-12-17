@@ -31,7 +31,7 @@ pnpm.cmd docs:dev
 
 ## 按年份增量导入
 
-每次调用只处理一个会议和一个年份。下面的命令导入 2025 年三会，可将年份改成目标年份。先加 `--dry-run` 预览。每次正式运行只新增不存在的条目，同一会议和年份下按 DOI 和规范化题名查重，保留已写入的笔记。若同步很多篇，可先关闭开发服务器，导入后再启动。
+每次调用只处理一个会议和一个年份。下面的命令导入 2025 年三个会议，可将年份改成目标年份。先加 `--dry-run` 预览。每次正式运行只新增不存在的条目，同一会议和年份下按 DOI 和规范化题名查重，保留已写入的笔记。若同步很多篇，可先关闭开发服务器，导入后再启动。
 
 ```powershell
 foreach ($venue in 'siggraph', 'siggraph-asia', 'egsr') {
@@ -77,7 +77,7 @@ pnpm.cmd docs:build
 pnpm.cmd docs:preview
 ```
 
-开发服务器运行时，可以用 `node tests/browser.mjs` 做浏览器冒烟测试。静态预览由本机 Python 在 4173 端口提供。测试默认使用 Windows 本机 Edge 或 Chrome，也可设置 `BROWSER_PATH` 和 `BASE` 指向浏览器与待测服务器。测试通过模拟 Codex 响应验证脚本，浏览器测试仅浏览页面，都不消耗模型额度。
+开发服务器运行时，可以用 `node tests/browser.mjs` 做浏览器测试。静态预览由本机 Python 在 4173 端口提供。测试默认使用 Windows 本机 Edge 或 Chrome，也可设置 `BROWSER_PATH` 和 `BASE` 指向浏览器与待测服务器。测试通过模拟 Codex 响应验证脚本，浏览器测试仅浏览页面，都不消耗模型额度。
 
 静态文件输出到 `docs/.vitepress/dist/`，包括匹配的本地 PDF。适合本地查看，请勿直接公开整个构建目录。
 
